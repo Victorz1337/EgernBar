@@ -1,0 +1,10 @@
+# 编译产物
+.build/
+build/
+
+# 编辑器与系统文件
+.swiftpm/
+.vscode/
+*.xcodeproj
+xcuserdata/
+.DS_Store
