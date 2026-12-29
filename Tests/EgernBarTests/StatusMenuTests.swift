@@ -341,10 +341,12 @@ struct StatusMenuTests {
         let glass = FallbackGlassView(embedding: NSView(frame: frame))
         window.contentView = glass
         let initial = try #require(glass.layer?.borderColor)
-        light.performAsCurrentDrawingAppearance { #expect(initial == NSColor.separatorColor.cgColor) }
+        #expect(glass.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .aqua)
+        glass.effectiveAppearance.performAsCurrentDrawingAppearance { #expect(initial == NSColor.separatorColor.cgColor) }
         window.appearance = dark
         let changed = try #require(glass.layer?.borderColor)
-        dark.performAsCurrentDrawingAppearance { #expect(changed == NSColor.separatorColor.cgColor) }
+        #expect(glass.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua)
+        glass.effectiveAppearance.performAsCurrentDrawingAppearance { #expect(changed == NSColor.separatorColor.cgColor) }
         #expect(changed != initial)
         window.appearance = light
         #expect(glass.layer?.borderColor == initial)
