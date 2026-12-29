@@ -1,6 +1,6 @@
 # EgernBar
 
-简体中文 | [English](README.en.md)
+简体中文 | [English](README.en.md) · [![CI](https://github.com/Victorz1337/EgernBar/actions/workflows/ci.yml/badge.svg)](https://github.com/Victorz1337/EgernBar/actions/workflows/ci.yml)
 
 A lightweight, zero-polling native macOS menu bar companion for Egern VPN.
 
