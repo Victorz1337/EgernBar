@@ -19,33 +19,24 @@ The squirrel adapts to light and dark menu bars. From left to right, the four ic
 3. **Translucent** = Connecting / Disconnecting
 4. **Faint outline** = Egern VPN profile not found
 
-- Connect or disconnect from the menu and see how long you’ve been connected.
-- Get an alert if macOS rejects a request or the VPN fails to connect or disconnect.
+- Connect or disconnect from the panel and see how long you’ve been connected.
+- See inline guidance below the status if macOS rejects a request or the VPN fails to connect or disconnect.
 - Control Egern independently of other VPNs such as Shadowrocket.
 - Choose whether to launch EgernBar at login. It’s off by default.
 
 EgernBar makes no network requests of its own, writes no logs, collects no personal data, and has no third-party dependencies.
 
-### Menu example
+### Control panel
 
-The menu is currently in Simplified Chinese. Here’s what you’ll see while connected, with English translations on the right. Shortcuts work while the menu is open.
+Click the squirrel to open a compact panel in Simplified Chinese. It uses native Liquid Glass on macOS 26 and later, with a frosted glass background on earlier systems or when built with older tools.
 
-```text
-Egern：已连接 · 00:25:10        Egern connected for 00:25:10
-断开 Egern              ⌘K    Disconnect Egern
-打开 Egern              ⌘O    Open Egern
-──────────────────────────
-开机自动启动                  Launch at Login
-退出 EgernBar           ⌘Q    Quit EgernBar
-```
-
-When disconnected, the ⌘K item changes to **连接 Egern** (Connect Egern).
+While the panel is open, press `⌘Q` to quit EgernBar. Press `Esc`, click the squirrel again, or click outside the panel to close it.
 
 ## Why it stays ultra-low power
 
 - **No polling.** While idle, EgernBar waits for macOS to report a change in the VPN or network.
 - **Fewer status checks.** A single connection change can trigger several notifications. EgernBar groups those that arrive within 150 ms into one refresh.
-- **A timer only when needed.** The elapsed time updates once a second while you’re connected and the menu is open. Close the menu and the timer stops.
+- **A timer only when needed.** The elapsed time updates once a second while you’re connected and the panel is open. Close the panel and the timer stops.
 - **Static icons.** The squirrel only redraws when its appearance changes.
 - **Native APIs.** EgernBar talks directly to macOS without launching command-line tools.
 
@@ -91,7 +82,7 @@ From Terminal, use the first command to enable it or the second to disable it.
 /Applications/EgernBar.app/Contents/MacOS/EgernBar --login-item off
 ```
 
-After an update, check that the menu item is still selected. If EgernBar no longer opens at login, turn the option off and back on.
+After an update, check that the option is still selected. If EgernBar no longer opens at login, turn the option off and back on.
 
 ## Uninstall
 
@@ -103,7 +94,7 @@ Removing EgernBar leaves Egern and its VPN profile intact.
 
 ## FAQ
 
-**What does “未检测到 Egern VPN 配置” mean?**
+**What does “未检测到 VPN 配置” mean?**
 
 EgernBar couldn’t find an Egern VPN profile. Open Egern, connect once, and allow it to add a VPN configuration when prompted. EgernBar picks up the new profile automatically.
 
@@ -130,7 +121,7 @@ The output shows whether EgernBar found the profile, the current connection stat
 EgernBar uses public macOS APIs.
 
 - **Discovery.** It searches `SCDynamicStore` for a VPN service with the bundle ID `com.bytecrossing.Egern`, falling back to the service name `Egern`. Service IDs vary across Macs and can change when you recreate a profile, so EgernBar looks up the ID at runtime.
-- **Status.** It listens for `SCNetworkConnection` callbacks and `SCDynamicStore` notifications. It also refreshes when your Mac wakes or you open the menu.
+- **Status.** It listens for `SCNetworkConnection` callbacks and `SCDynamicStore` notifications. It also refreshes when your Mac wakes or you open the panel.
 - **Control.** It calls `SCNetworkConnectionStart` and `SCNetworkConnectionStop`, the same APIs used by `scutil --nc start` and `scutil --nc stop`. It tracks the resulting state changes and alerts you if nothing happens within eight seconds.
 - **Login items.** It registers with `SMAppService` without writing a LaunchAgent file.
 
@@ -145,7 +136,7 @@ The tests use a simulated VPN system for connection commands. A read-only test a
 
 ```text
 Sources/EgernBar/VPN    Service discovery, status monitoring, and connection commands
-Sources/EgernBar/UI     Menu content, menu items, and alerts
+Sources/EgernBar/UI     Menu bar control panel, keyboard shortcuts, and inline messages
 Sources/EgernBar/App    Startup, login items, opening Egern, and diagnostics
 Sources/SquirrelIcon    Vector artwork and menu bar icons
 Sources/IconTool        App icon and preview generator, excluded from the app bundle
